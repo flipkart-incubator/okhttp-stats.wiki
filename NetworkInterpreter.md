@@ -15,3 +15,5 @@ There are two type of response, one with Content-Length, and other which does no
 1. If the response header contains the Content-Length, we directly notify the event reporter that response has been received.
 
 2. In case if the response header does not contain the Content-Length, the CountingInputStream is used to read its bytes, and then the reporting is done.
+
+The CountingInputStream uses a **DefaultResponseHandler** which is used to give a callback as soon as the response input stream is read with the number of bytes read as parameter. As soon as callback is received, we directly notify the event reporter that response has been received.
